@@ -188,79 +188,79 @@ const PRODUTO_PLAN_KEYS = {
   mix_apto: "mix_apto"
 };
 
-// AFFIX tables (hardcoded, available for Fortaleza)
+// AFFIX tables (hardcoded, available for Fortaleza) - 10% discount (3 meses)
 window.AFFIX_TABELAS = {
   affix_amb_parcial: [
-    ["0 a 18",0,18,143.36,121.86],
-    ["19 a 23",19,23,160.56,136.48],
-    ["24 a 28",24,28,179.83,152.86],
-    ["29 a 33",29,33,206.80,175.78],
-    ["34 a 38",34,38,237.82,202.15],
-    ["39 a 43",39,43,283.01,240.56],
-    ["44 a 48",44,48,353.76,300.70],
-    ["49 a 53",49,53,442.20,375.87],
-    ["54 a 58",54,58,751.74,638.98],
-    ["59+",59,200,841.95,715.66]
+    ["0 a 18",0,18,143.36,129.02],
+    ["19 a 23",19,23,160.56,144.50],
+    ["24 a 28",24,28,179.83,161.85],
+    ["29 a 33",29,33,206.80,186.12],
+    ["34 a 38",34,38,237.82,214.04],
+    ["39 a 43",39,43,283.01,254.71],
+    ["44 a 48",44,48,353.76,318.38],
+    ["49 a 53",49,53,442.20,397.98],
+    ["54 a 58",54,58,751.74,676.57],
+    ["59+",59,200,841.95,757.76]
   ],
   affix_amb_total: [
-    ["0 a 18",0,18,105.85,89.97],
-    ["19 a 23",19,23,118.55,100.77],
-    ["24 a 28",24,28,132.78,112.86],
-    ["29 a 33",29,33,152.70,129.80],
-    ["34 a 38",34,38,175.61,149.27],
-    ["39 a 43",39,43,208.98,177.63],
-    ["44 a 48",44,48,261.23,222.05],
-    ["49 a 53",49,53,326.54,277.56],
-    ["54 a 58",54,58,555.12,471.85],
-    ["59+",59,200,621.73,528.47]
+    ["0 a 18",0,18,105.85,95.27],
+    ["19 a 23",19,23,118.55,106.70],
+    ["24 a 28",24,28,132.78,119.50],
+    ["29 a 33",29,33,152.70,137.43],
+    ["34 a 38",34,38,175.61,158.05],
+    ["39 a 43",39,43,208.98,188.08],
+    ["44 a 48",44,48,261.23,235.11],
+    ["49 a 53",49,53,326.54,293.89],
+    ["54 a 58",54,58,555.12,499.61],
+    ["59+",59,200,621.73,559.56]
   ],
   affix_enf_parcial: [
-    ["0 a 18",0,18,193.39,164.38],
-    ["19 a 23",19,23,216.60,184.11],
-    ["24 a 28",24,28,242.59,206.20],
-    ["29 a 33",29,33,278.98,237.13],
-    ["34 a 38",34,38,320.83,272.71],
-    ["39 a 43",39,43,381.79,324.52],
-    ["44 a 48",44,48,477.24,405.65],
-    ["49 a 53",49,53,596.55,507.07],
-    ["54 a 58",54,58,1014.14,862.02],
-    ["59+",59,200,1135.84,965.46]
+    ["0 a 18",0,18,193.39,174.05],
+    ["19 a 23",19,23,216.60,194.94],
+    ["24 a 28",24,28,242.59,218.33],
+    ["29 a 33",29,33,278.98,251.08],
+    ["34 a 38",34,38,320.83,288.75],
+    ["39 a 43",39,43,381.79,343.61],
+    ["44 a 48",44,48,477.24,429.52],
+    ["49 a 53",49,53,596.55,536.90],
+    ["54 a 58",54,58,1014.14,912.73],
+    ["59+",59,200,1135.84,1022.26]
   ],
   affix_enf_total: [
-    ["0 a 18",0,18,151.12,128.45],
-    ["19 a 23",19,23,169.25,143.86],
-    ["24 a 28",24,28,189.56,161.13],
-    ["29 a 33",29,33,217.99,185.29],
-    ["34 a 38",34,38,250.69,213.09],
-    ["39 a 43",39,43,298.32,253.57],
-    ["44 a 48",44,48,372.90,316.97],
-    ["49 a 53",49,53,466.13,396.21],
-    ["54 a 58",54,58,792.42,673.56],
-    ["59+",59,200,887.51,754.38]
+    ["0 a 18",0,18,151.12,136.01],
+    ["19 a 23",19,23,169.25,152.33],
+    ["24 a 28",24,28,189.56,170.60],
+    ["29 a 33",29,33,217.99,196.19],
+    ["34 a 38",34,38,250.69,225.62],
+    ["39 a 43",39,43,298.32,268.49],
+    ["44 a 48",44,48,372.90,335.61],
+    ["49 a 53",49,53,466.13,419.52],
+    ["54 a 58",54,58,792.42,713.18],
+    ["59+",59,200,887.51,798.76]
   ],
   affix_apto_parcial: [
-    ["0 a 18",0,18,289.34,245.94],
-    ["19 a 23",19,23,324.06,275.45],
-    ["24 a 28",24,28,362.95,308.51],
-    ["29 a 33",29,33,417.39,354.78],
-    ["34 a 38",34,38,480.00,408.00],
-    ["39 a 43",39,43,571.20,485.52],
-    ["44 a 48",44,48,714.00,606.90],
-    ["49 a 53",49,53,892.50,758.63],
-    ["54 a 58",54,58,1517.25,1289.66],
-    ["59+",59,200,1699.32,1444.42]
+    ["0 a 18",0,18,289.34,260.41],
+    ["19 a 23",19,23,324.06,291.65],
+    ["24 a 28",24,28,362.95,326.66],
+    ["29 a 33",29,33,417.39,375.65],
+    ["34 a 38",34,38,480.00,432.00],
+    ["39 a 43",39,43,571.20,514.08],
+    ["44 a 48",44,48,714.00,642.60],
+    ["49 a 53",49,53,892.50,803.25],
+    ["54 a 58",54,58,1517.25,1365.53],
+    ["59+",59,200,1699.32,1529.39]
   ],
   affix_apto_total: [
-    ["0 a 18",0,18,225.91,192.02],
-    ["19 a 23",19,23,253.02,215.07],
-    ["24 a 28",24,28,283.38,240.87],
-    ["29 a 33",29,33,325.89,277.01],
-    ["34 a 38",34,38,374.77,318.55],
-    ["39 a 43",39,43,445.98,379.08],
-    ["44 a 48",44,48,557.48,473.86],
-    ["49 a 53",49,53,696.85,592.32],
-    ["54 a 58",54,58,1184.65,1006.95],
-    ["59+",59,200,1326.81,1127.79]
+    ["0 a 18",0,18,225.91,203.32],
+    ["19 a 23",19,23,253.02,227.72],
+    ["24 a 28",24,28,283.38,255.04],
+    ["29 a 33",29,33,325.89,293.30],
+    ["34 a 38",34,38,374.77,337.29],
+    ["39 a 43",39,43,445.98,401.38],
+    ["44 a 48",44,48,557.48,501.73],
+    ["49 a 53",49,53,696.85,627.17],
+    ["54 a 58",54,58,1184.65,1066.19],
+    ["59+",59,200,1326.81,1194.13]
   ]
 };
 
@@ -1223,7 +1223,8 @@ function colgroupHTML({ completa=false, usandoFaixa=false, semDesconto=false }){
   return '<colgroup><col style="width:32%;"><col style="width:14%;"><col style="width:27%;"><col style="width:27%;"></colgroup>';
 }
 
-function cabecalhoTabelaHTML({ completa=false, usandoFaixa=false, familiar=false, semDesconto=false }){
+function cabecalhoTabelaHTML({ completa=false, usandoFaixa=false, familiar=false, semDesconto=false, descontoPct=15 }){
+  const descontoLabel = `${descontoPct}%<br>(3 meses)`;
   if(usandoFaixa){
     if(semDesconto){
       return `
@@ -1241,7 +1242,7 @@ function cabecalhoTabelaHTML({ completa=false, usandoFaixa=false, familiar=false
         <th>Valor<br>por Faixa</th>
         <th>Usuários</th>
         <th>VALOR<br>Normal</th>
-        <th>15%<br>(3 meses)</th>
+        <th>${descontoLabel}</th>
       </tr>
     `;
   }
@@ -1260,7 +1261,7 @@ function cabecalhoTabelaHTML({ completa=false, usandoFaixa=false, familiar=false
       <th>Faixa<br>Etária</th>
       ${completa ? "" : "<th>Idade</th>"}
       <th>${col3}</th>
-      <th>15%<br>(3 meses)</th>
+      <th>${descontoLabel}</th>
     </tr>
   `;
 }
@@ -1473,6 +1474,10 @@ function calcular(){
       });
     }
 
+    // Discount percentage: 10% for AFFIX, 15% for other empresarial plans
+    const descontoPct = sel.tipo.startsWith("affix_") ? 10 : 15;
+    const descontoLabel = `Total ${descontoPct}% (3 meses)`;
+
     let totalHTML = "";
     if(!completa){
       if(usandoFaixa){
@@ -1480,7 +1485,7 @@ function calcular(){
           totalHTML = `
             <div class="totais" style="font-weight: bold; text-align: left;">
               <div>Total normal: R$ ${formatarBR(totalNormal)}</div>
-              <div>Total 15% (3 meses): R$ ${formatarBR(total15)}</div>
+              <div>${descontoLabel}: R$ ${formatarBR(total15)}</div>
             </div>
           `;
         }else{
@@ -1494,7 +1499,7 @@ function calcular(){
         totalHTML = `
           <div class="totais" style="font-weight: bold; text-align: left;">
             <div>Total 5% Familiar: R$ ${formatarBR(total5)}</div>
-            ${temDesconto ? `<div>Total 15% (3 meses): R$ ${formatarBR(total15)}</div>` : ""}
+            ${temDesconto ? `<div>${descontoLabel}: R$ ${formatarBR(total15)}</div>` : ""}
           </div>
         `;
       }else{
@@ -1502,7 +1507,7 @@ function calcular(){
           totalHTML = `
             <div class="totais" style="font-weight: bold; text-align: left;">
               <div>Total normal: R$ ${formatarBR(totalNormal)}</div>
-              <div>Total 15% (3 meses): R$ ${formatarBR(total15)}</div>
+              <div>${descontoLabel}: R$ ${formatarBR(total15)}</div>
             </div>
           `;
         }else{
@@ -1570,7 +1575,7 @@ function calcular(){
               <tr class="titulo-tabela">
                 <th colspan="${colCount}">${nomeDentroTabelaHTML}</th>
               </tr>
-              ${cabecalhoTabelaHTML({ completa, usandoFaixa, familiar: aplicarFamiliar, semDesconto })}
+              ${cabecalhoTabelaHTML({ completa, usandoFaixa, familiar: aplicarFamiliar, semDesconto, descontoPct })}
             </thead>
             <tbody>
               ${rowsHTML}
@@ -1667,7 +1672,8 @@ function gerarTextoOrcamento() {
 
     const cabEls = orc.querySelectorAll(".cab th");
     const headers = Array.from(cabEls).map(th => txt(th));
-    const has15 = headers.some(h => h.includes("15%"));
+    const has15 = headers.some(h => h.includes("15%") || h.includes("10%"));
+    const descontoLabel = headers.some(h => h.includes("10%")) ? "10%" : "15%";
     const hasUsuarios = headers.some(h => h.toLowerCase().includes("usu"));
     const hasIdade = headers.some(h => h.toLowerCase().includes("idade") && !h.toLowerCase().includes("faixa"));
 
@@ -1690,13 +1696,13 @@ function gerarTextoOrcamento() {
 
       if (hasIdade && vals.length >= 3) {
         rest = "Idade: " + vals[1] + " anos — " + vals[2];
-        if (has15 && vals[3]) rest += " — " + vals[3] + " (15%)";
+        if (has15 && vals[3]) rest += " — " + vals[3] + " (" + descontoLabel + ")";
       } else if (hasUsuarios && vals.length >= 4) {
         rest = vals[1] + "/un — " + vals[2] + " usuário(s) — " + vals[3];
-        if (has15 && vals[4]) rest += " — " + vals[4] + " (15%)";
+        if (has15 && vals[4]) rest += " — " + vals[4] + " (" + descontoLabel + ")";
       } else if (vals.length >= 2) {
         rest = vals[1];
-        if (has15 && vals[2]) rest += " — " + vals[2] + " (15%)";
+        if (has15 && vals[2]) rest += " — " + vals[2] + " (" + descontoLabel + ")";
       } else {
         rest = vals.slice(1).join(" — ");
       }
