@@ -589,6 +589,65 @@ html, body {
   min-width: 0;
 }
 
+.produto-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+.produto-switch-btn {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 7px 10px;
+  font: 700 11px/1.2 var(--font);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.produto-switch-btn:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.produto-switch-btn.ativo {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.produto-switch-btn[data-produto="nosso-medico"].ativo {
+  border-color: #ea580c;
+  background: #ea580c;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.28);
+}
+
+.planos.modo-medico {
+  --primary: #ea580c;
+  --primary-hover: #c2410c;
+  --primary-light: #fff7ed;
+  --primary-border: #fed7aa;
+}
+
+@media (max-width: 520px) {
+  .section-label-wrap {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .produto-switch {
+    margin-left: 0;
+  }
+
+  .produto-switch-btn {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}
+
 /* Mobile: o card NOSSO PLANO ocupa a linha inteira e seus botões viram grid */
 @media (max-width: 768px) {
   .nosso-plano-card {

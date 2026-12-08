@@ -103,6 +103,10 @@
       <section class="config-section">
         <div class="section-label-wrap">
           <span class="section-label">Tipo de Plano</span>
+          <div class="produto-switch" role="group" aria-label="Produto">
+            <button type="button" class="produto-switch-btn" data-produto="nosso-medico" aria-pressed="false" onclick="selecionarProduto('nosso-medico')">NOSSO MÉDICO</button>
+            <button type="button" class="produto-switch-btn ativo" data-produto="nosso-plano" aria-pressed="true" onclick="selecionarProduto('nosso-plano')">NOSSO PLANO</button>
+          </div>
           <label class="comparar-toggle">
             <input type="checkbox" id="compararCheckbox" onchange="toggleCompararModo()">
             Comparar
@@ -323,6 +327,7 @@
   <script>document.write('<script src="./dados-cidades-pme-09-2026.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="./dados-fortaleza-novo.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="./dados-fortaleza-ss1.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="./dados-fortaleza-medico.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="./dados-rede-propria.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="./app.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="./tour.js?v=' + Date.now() + '"><\/script>');</script>

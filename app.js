@@ -175,6 +175,8 @@ const PLANO_LABELS = {
 const PRODUTO_LABELS = {
   amb: "AMBULATORIAL",
   enf: "ENFERMARIA",
+  enf_medica1: "ENFERMARIA — MÉDICA 1 (PROMOCIONAL)",
+  enf_medica2: "ENFERMARIA — MÉDICA 2 (NORMAL)",
   apto: "APARTAMENTO",
   mix_enf: "MIX ENFERMARIA",
   mix_apto: "MIX APARTAMENTO"
@@ -488,6 +490,12 @@ function getPlanGroup(tipo){
 
 function nomeClienteCompletoHTML(tipo, modo){
   let base = nomesClienteBase[tipo] || "";
+  if (produtoAtivo === 'nosso-medico') {
+    const grupo = getPlanGroup(tipo);
+    const grupoLabel = { ss: 'EMPRESARIAL 2 A 29 VIDAS', ss1: 'SUPER SIMPLES 1 VIDA', pme: 'PME 30 A 99 VIDAS' }[grupo] || 'INDIVIDUAL';
+    const produto = tipo.startsWith('pme_') ? 'ENFERMARIA MÉDICA 1 (PROMOCIONAL)' : 'ENFERMARIA';
+    base = `NOSSO MÉDICO — ${grupoLabel} — ${produto} COM COPARTICIPAÇÃO`;
+  }
   const mod = (modo || "").toUpperCase();
   if(mod === "TOTAL"){
     return `${base} <span class="total-red">TOTAL</span>`;
@@ -639,6 +647,36 @@ const CATEGORIAS = [
 ];
 
 const categoriasAtivas = new Set();
+let produtoAtivo = 'nosso-plano';
+
+function tabelasDoProduto(cidade = cidadeAtiva, produto = produtoAtivo){
+  if (produto === 'nosso-medico') {
+    if (cidade !== 'fortaleza') return {};
+    return window.DADOS_FORTALEZA_MEDICO || {};
+  }
+  return window.DADOS_CIDADES && window.DADOS_CIDADES[cidade]
+    ? window.DADOS_CIDADES[cidade].tabelas || {}
+    : {};
+}
+
+function selecionarProduto(produto){
+  if (produto !== 'nosso-medico' && produto !== 'nosso-plano') return;
+  if (produtoAtivo === produto) return;
+  produtoAtivo = produto;
+  tabelasAtivas = tabelasDoProduto(cidadeAtiva, produtoAtivo);
+  categoriasAtivas.clear();
+  tiposAtivos.clear();
+  selecionados = [];
+  faixaMode = false;
+  faixaCounts = [];
+  limparResultado();
+  document.querySelectorAll('.produto-switch-btn').forEach(btn => {
+    btn.classList.toggle('ativo', btn.dataset.produto === produtoAtivo);
+    btn.setAttribute('aria-pressed', String(btn.dataset.produto === produtoAtivo));
+  });
+  construirBotoesPlanos();
+  atualizarOpcoesAtivas();
+}
 
 function toggleCompararModo(){
   compararAtivo = document.getElementById("compararCheckbox").checked;
@@ -691,38 +729,26 @@ function toggleCategoria(catKey){
 }
 
 function getPlanosCategoria(catKey){
-  const cfg = CIDADES_CFG[cidadeAtiva];
-  if (!cfg || !cfg.planos) return [];
+  if (!tabelasAtivas || !Object.keys(tabelasAtivas).length) return [];
   if (catKey === 'mix') {
-    const produtos = cfg.planos.ind || [];
+    const produtos = [...new Set(Object.keys(tabelasAtivas)
+      .filter(k => k.startsWith('ind_') && /_(parcial|total)$/.test(k))
+      .map(k => k.slice(4).replace(/_(parcial|total)$/, '')))];
     return produtos.filter(p => p === 'mix_enf' || p === 'mix_apto').map(p => ({ key: `ind_${p}`, label: PRODUTO_LABELS[p] || p.toUpperCase(), isMix: true }));
   }
-  if (catKey === 'affix') {
-    const produtos = cfg.planos.affix || [];
-    return produtos.map(p => ({ key: `affix_${p}`, label: PRODUTO_LABELS[p] || p.toUpperCase(), isMix: false }));
+  const produtos = [...new Set(Object.keys(tabelasAtivas)
+    .filter(k => k.startsWith(`${catKey}_`) && /_(parcial|total)$/.test(k))
+    .map(k => k.slice(catKey.length + 1).replace(/_(parcial|total)$/, '')))];
+  if (produtoAtivo === 'nosso-medico' && catKey === 'pme') {
+    return produtos.filter(p => p === 'enf_medica1').map(p => ({ key: `${catKey}_${p}`, label: PRODUTO_LABELS[p] || p.toUpperCase(), isMix: false }));
   }
-  const produtos = cfg.planos[catKey] || [];
+  if (catKey === 'affix') return produtos.map(p => ({ key: `affix_${p}`, label: PRODUTO_LABELS[p] || p.toUpperCase(), isMix: false }));
   return produtos.filter(p => p !== 'mix_enf' && p !== 'mix_apto').map(p => ({ key: `${catKey}_${p}`, label: PRODUTO_LABELS[p] || p.toUpperCase(), isMix: false }));
 }
 
 function getCategoriasDisponiveis(){
-  const cfg = CIDADES_CFG[cidadeAtiva];
-  if (!cfg || !cfg.planos) return [];
-  const disp = [];
-  CATEGORIAS.forEach(c => {
-    if (c.key === 'mix') {
-      const hasMix = (cfg.planos.ind || []).some(p => p === 'mix_enf' || p === 'mix_apto');
-      if (hasMix) disp.push(c);
-    } else if (c.key === 'affix') {
-      const prods = cfg.planos.affix || [];
-      if (prods.length > 0) disp.push(c);
-    } else {
-      const prods = cfg.planos[c.key] || [];
-      const nonMix = prods.filter(p => p !== 'mix_enf' && p !== 'mix_apto');
-      if (nonMix.length > 0) disp.push(c);
-    }
-  });
-  return disp;
+  if (!tabelasAtivas || !Object.keys(tabelasAtivas).length) return [];
+  return CATEGORIAS.filter(c => getPlanosCategoria(c.key).length > 0 || (produtoAtivo === 'nosso-medico' && c.key === 'ind'));
 }
 
 /* =======================
@@ -731,14 +757,19 @@ function getCategoriasDisponiveis(){
 function construirBotoesPlanos(){
   const container = document.getElementById("planosContainer");
   if (!container) return;
+  container.classList.toggle('modo-medico', produtoAtivo === 'nosso-medico');
 
   const cfg = CIDADES_CFG[cidadeAtiva];
   if (!cfg || !cfg.planos) {
-    container.innerHTML = "<div class='sem-dados'>Tabela indisponível para esta cidade</div>";
+    container.innerHTML = `<div class='sem-dados'>Tabela ${produtoAtivo === 'nosso-medico' ? 'NOSSO MÉDICO' : 'NOSSO PLANO'} indisponível para esta cidade</div>`;
     return;
   }
 
   const cats = getCategoriasDisponiveis();
+  if (!Object.keys(tabelasAtivas || {}).length || !cats.length) {
+    container.innerHTML = `<div class='sem-dados'>Tabela ${produtoAtivo === 'nosso-medico' ? 'NOSSO MÉDICO' : 'NOSSO PLANO'} indisponível para esta cidade</div>`;
+    return;
+  }
 
   // Render category cards
   let html = '<div class="categorias-wrap">';
@@ -785,6 +816,10 @@ function construirBotoesPlanos(){
 
   html += '</div>';
 
+  if (produtoAtivo === 'nosso-medico') {
+    html += '<div class="ss1-aviso-lib">Valores válidos para contratos assinados de 08/12/2026 a 31/12/2026 — Fortaleza/CE.</div>';
+  }
+
   if (ss1EmBreve() && cfg.planos.ss1 && cfg.planos.ss1.length > 0) {
     html += `<div class="ss1-aviso-lib">SUPER SIMPLES 01 VIDA — disponibilização oficial em ${SS1_LIBERACAO_TXT} (liberação antecipada já ativa).</div>`;
   }
@@ -798,6 +833,10 @@ function construirBotoesPlanos(){
       html += `<div class="planos-cat-subtitle">${catLabels[c.key] || c.key}</div>`;
     }
     const planos = getPlanosCategoria(c.key);
+    if (!planos.length) {
+      html += '<div class="sem-dados">Tabela de NOSSO MÉDICO Individual indisponível no momento</div>';
+      return;
+    }
     planos.forEach(p => {
       const ativo = tiposAtivos.has(p.key);
       html += `<div class="grupo-plano${ativo ? ' ativo-linha' : ''}" data-plan="${p.key}" onclick="toggleTipo('${p.key}')">
@@ -891,9 +930,7 @@ async function setCidade(cidade, origemCidade){
 
   cidadeAtiva = cidade;
   cidadeBuscaOrigem = origemCidade || "";
-  tabelasAtivas = window.DADOS_CIDADES && window.DADOS_CIDADES[cidade]
-    ? window.DADOS_CIDADES[cidade].tabelas
-    : {};
+  tabelasAtivas = tabelasDoProduto(cidade, produtoAtivo);
 
   const isOutra = OUTRAS_CIDADES.some(c => c.key === cidade);
   const btnOutras = document.getElementById("btnOutrasCidades");
@@ -970,7 +1007,14 @@ function atualizarCheckboxes(){
     `);
   }
 
-  // Odonto PME não é somado ao valor (R$ 14,87 fica a ser incluído) — checkbox removido
+  if(temPME && produtoAtivo === 'nosso-medico'){
+    container.insertAdjacentHTML("beforeend", `
+      <label class="opt-label">
+        <input type="checkbox" id="odontoPMEMedico" />
+        Odonto PME (opcional) — R$ ${formatarBR(ODONTO_PME)} por beneficiário, incluído à parte
+      </label>
+    `);
+  }
 
   if(temAFFIX){
     container.insertAdjacentHTML("beforeend", `
@@ -1034,6 +1078,8 @@ function atualizarCheckboxes(){
   if(f1) f1.addEventListener("change", limparResultado);
   const oss = document.getElementById("odontoSS");
   if(oss) oss.addEventListener("change", limparResultado);
+  const opm = document.getElementById("odontoPMEMedico");
+  if(opm) opm.addEventListener("change", limparResultado);
   const oaffix = document.getElementById("odontoAffix");
   if(oaffix) oaffix.addEventListener("change", limparResultado);
   const oib = document.getElementById("odontoInclusaoBoleto");
@@ -1137,9 +1183,8 @@ function renderizarFaixaCounters(){
   if (selecionados[0].tipo.startsWith("affix_")) {
     lista = window.AFFIX_TABELAS && window.AFFIX_TABELAS[chave];
   } else {
-    const dados = window.DADOS_CIDADES && window.DADOS_CIDADES[cidadeAtiva];
-    if(!dados || !dados.tabelas[chave]) return;
-    lista = dados.tabelas[chave];
+    lista = tabelasAtivas[chave];
+    if(!lista) return;
   }
   if(!lista) return;
 
@@ -1278,6 +1323,10 @@ function getOdontoValor(tipo, isAmb){
     return (el && el.checked) ? ODONTO_AFFIX : 0;
   }
   if (tipo.startsWith("pme_")) {
+    if (produtoAtivo === 'nosso-medico') {
+      const el = document.getElementById("odontoPMEMedico");
+      return (el && el.checked) ? ODONTO_PME : 0;
+    }
     return ODONTO_PME;
   }
   if (tipo.startsWith("ss_") || tipo.startsWith("ss1_")) {
@@ -1372,9 +1421,7 @@ function calcular(){
     if (sel.tipo.startsWith("affix_")) {
       lista = window.AFFIX_TABELAS && window.AFFIX_TABELAS[chave];
     } else {
-      const dados = window.DADOS_CIDADES && window.DADOS_CIDADES[cidadeAtiva];
-      if (!dados) { alert("Dados não encontrados para " + cidadeAtiva); return; }
-      lista = dados.tabelas[chave];
+      lista = tabelasAtivas[chave];
     }
     if(!lista){
       alert("Tabela não encontrada para um dos planos selecionados.");
@@ -1549,7 +1596,10 @@ function calcular(){
       } else if (sel.tipo.startsWith("affix_")) {
         empAviso = `<div class="ss-aviso">Condição empresarial – 1 vida</div>`;
       } else if (sel.tipo.startsWith("pme_")) {
-        empAviso = `<div class="ss-aviso">Condição empresarial: 30 a 99 vidas</div>`;
+        const avisoOdontoMedico = produtoAtivo === 'nosso-medico' && !(document.getElementById("odontoPMEMedico") || {}).checked
+          ? " — a tabela vincula a tarifa Médica¹ promocional à contratação de plano odontológico Hapvida"
+          : "";
+        empAviso = `<div class="ss-aviso">Condição empresarial: 30 a 99 vidas${produtoAtivo === 'nosso-medico' ? avisoOdontoMedico : ""}</div>`;
       } else {
         empAviso = `<div class="ss-aviso">Condição empresarial: a partir de 2 vidas</div>`;
       }
@@ -2120,9 +2170,7 @@ document.addEventListener("DOMContentLoaded", () => {
   construirBotoesCidade();
 
   cidadeAtiva = "fortaleza";
-  tabelasAtivas = window.DADOS_CIDADES && window.DADOS_CIDADES.fortaleza
-    ? window.DADOS_CIDADES.fortaleza.tabelas
-    : {};
+  tabelasAtivas = tabelasDoProduto(cidadeAtiva, produtoAtivo);
 
   construirBotoesPlanos();
   atualizarUIcidade();
