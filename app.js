@@ -748,7 +748,7 @@ function getPlanosCategoria(catKey){
 
 function getCategoriasDisponiveis(){
   if (!tabelasAtivas || !Object.keys(tabelasAtivas).length) return [];
-  return CATEGORIAS.filter(c => getPlanosCategoria(c.key).length > 0 || (produtoAtivo === 'nosso-medico' && c.key === 'ind'));
+  return CATEGORIAS.filter(c => getPlanosCategoria(c.key).length > 0);
 }
 
 /* =======================
@@ -833,10 +833,6 @@ function construirBotoesPlanos(){
       html += `<div class="planos-cat-subtitle">${catLabels[c.key] || c.key}</div>`;
     }
     const planos = getPlanosCategoria(c.key);
-    if (!planos.length) {
-      html += '<div class="sem-dados">Tabela de NOSSO MÉDICO Individual indisponível no momento</div>';
-      return;
-    }
     planos.forEach(p => {
       const ativo = tiposAtivos.has(p.key);
       html += `<div class="grupo-plano${ativo ? ' ativo-linha' : ''}" data-plan="${p.key}" onclick="toggleTipo('${p.key}')">
